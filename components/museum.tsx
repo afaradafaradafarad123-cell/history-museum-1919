@@ -10,7 +10,7 @@ const TOUR_PASSWORD = 'abdo'
 /* Abdulrahman's supplied AH academic emblem (transparent-background image,
    embedded in lib/assets.ts) — used on splash, header, credits and footer. */
 function Emblem({ className = '' }: { className?: string }) {
-  return <img className={`emblem ${className}`} src={logo} alt="شعار عبدالرحمن هشام" />
+  return <img className={`emblem ${className}`} src={logo} alt="شعار متحف التاريخ" />
 }
 
 function useTypewriter(text: string, key: string) {
@@ -295,6 +295,7 @@ export default function Museum() {
             <h1>{C.title}</h1>
             <p className="question">{C.question}</p>
             <div className="ornament" aria-hidden><i /><span>❦</span><i /></div>
+            <button className="tour-btn tour-btn-top" onClick={() => { setPw(''); setPwError(''); setPwOpen(true) }}>🎬 العرض التلقائي<small>هوتارو تتجول بك وتقرأ كل حاجة، من غير ما تضغط حاجة</small></button>
             <div className="door-wrap" aria-label={`باب المتحف يفتح تدريجيًا: ${doorOpen} من 3 قاعات`}>
               <div className="door">
                 <div className="door-leaf right" style={{ transform: `rotateY(${-doorOpen * 26}deg)` }}><i /><i /><i /></div>
@@ -317,7 +318,6 @@ export default function Museum() {
               <button onClick={() => go('exhibition')}>🏛 المعرض الوثائقي</button>
               <button onClick={() => go('verdict')}>⚖ الفكرة المركزية والحكم</button>
               <button onClick={() => go('sources')}>📚 سجل المصادر السبعة</button>
-              <button className="tour-btn" onClick={() => { setPw(''); setPwError(''); setPwOpen(true) }}>🎬 العرض التلقائي<small>هوتارو تتجول بك وتقرأ كل حاجة، من غير ما تضغط حاجة</small></button>
               <button onClick={() => go('credits')}>عن المتحف</button>
             </div>
           </section>
