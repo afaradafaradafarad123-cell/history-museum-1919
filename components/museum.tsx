@@ -1,11 +1,69 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as C from '@/lib/content'
-import { logo, hotaru, photoCrowd, photoWomen } from '@/lib/assets'
+import { hotaru, photoCrowd, photoWomen } from '@/lib/assets'
 import { voiceClips } from '@/lib/voice'
 
 type Screen = 'splash' | 'menu' | 'hall' | 'timeline' | 'exhibition' | 'verdict' | 'sources' | 'credits'
 const TOUR_PASSWORD = 'abdo'
+
+/* Historical emblem drawn entirely in SVG — crescent and cross of 1919
+   inside an ornate arched medallion with laurel branches. No image file. */
+function Emblem({ className = '' }: { className?: string }) {
+  const leaves = [0, 1, 2, 3, 4, 5]
+  return (
+    <svg className={`emblem ${className}`} viewBox="0 0 200 200" role="img" aria-label="شعار متحف 1919: الهلال والصليب">
+      <defs>
+        <radialGradient id="emblem-bg" cx="50%" cy="38%" r="75%">
+          <stop offset="0%" stopColor="#1d3a66" />
+          <stop offset="62%" stopColor="#0e2447" />
+          <stop offset="100%" stopColor="#081831" />
+        </radialGradient>
+        <linearGradient id="emblem-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#f3d98b" />
+          <stop offset="45%" stopColor="#c9a13b" />
+          <stop offset="100%" stopColor="#8a6420" />
+        </linearGradient>
+      </defs>
+      <circle cx="100" cy="100" r="97" fill="url(#emblem-bg)" stroke="url(#emblem-gold)" strokeWidth="3" />
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#c9a13b" strokeWidth="1.4" strokeDasharray="0.1 6.2" strokeLinecap="round" />
+      <circle cx="100" cy="100" r="84" fill="none" stroke="url(#emblem-gold)" strokeWidth="1.6" />
+      {/* sun rays behind the arch */}
+      {Array.from({ length: 12 }).map((_, i) => (
+        <line key={i} x1="100" y1="100" x2={100 + 78 * Math.cos((i * Math.PI) / 6)} y2={100 + 78 * Math.sin((i * Math.PI) / 6)}
+          stroke="#c9a13b" strokeWidth="1" opacity="0.22" />
+      ))}
+      {/* ornate arch */}
+      <path d="M52 158 L52 92 Q52 52 100 34 Q148 52 148 92 L148 158" fill="none" stroke="url(#emblem-gold)" strokeWidth="3" />
+      <path d="M59 158 L59 94 Q59 58 100 42 Q141 58 141 94 L141 158" fill="none" stroke="#c9a13b" strokeWidth="1.2" opacity="0.8" />
+      <circle cx="100" cy="34" r="4" fill="url(#emblem-gold)" />
+      <circle cx="52" cy="158" r="3.4" fill="url(#emblem-gold)" />
+      <circle cx="148" cy="158" r="3.4" fill="url(#emblem-gold)" />
+      {/* crescent */}
+      <path d="M124 62 A40 40 0 1 0 124 138 A31 31 0 1 1 124 62 Z" fill="url(#emblem-gold)" />
+      {/* cross held within the crescent */}
+      <g fill="#f6efdb" stroke="#8a6420" strokeWidth="1.4">
+        <rect x="112" y="76" width="9" height="48" rx="2" />
+        <rect x="100" y="90" width="33" height="9" rx="2" />
+      </g>
+      {/* star above */}
+      <path d="M100 50 l2.6 5.6 6.1.7 -4.5 4.2 1.2 6 -5.4-3 -5.4 3 1.2-6 -4.5-4.2 6.1-.7 Z" fill="url(#emblem-gold)" />
+      {/* laurel branches */}
+      {leaves.map(i => (
+        <g key={`l${i}`} fill="none" stroke="#c9a13b" strokeWidth="1.6">
+          <ellipse cx={38 + i * 3.4} cy={150 - i * 11} rx="7.5" ry="3.4"
+            transform={`rotate(${-52 + i * 9} ${38 + i * 3.4} ${150 - i * 11})`} />
+          <ellipse cx={162 - i * 3.4} cy={150 - i * 11} rx="7.5" ry="3.4"
+            transform={`rotate(${52 - i * 9} ${162 - i * 3.4} ${150 - i * 11})`} />
+        </g>
+      ))}
+      {/* ribbon with the year */}
+      <path d="M58 160 Q100 174 142 160 L142 176 Q100 190 58 176 Z" fill="#6e1f1f" stroke="url(#emblem-gold)" strokeWidth="1.8" />
+      <text x="100" y="176" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="17"
+        fontWeight="700" letterSpacing="4" fill="#f3d98b">1919</text>
+    </svg>
+  )
+}
 
 function useTypewriter(text: string, key: string) {
   const [shown, setShown] = useState('')
@@ -143,7 +201,7 @@ export default function Museum() {
   if (screen === 'splash') return (
     <main className="splash" onClick={startFromSplash}>
       <div className="sparkles" aria-hidden>{Array.from({ length: 14 }).map((_, i) => <i key={i} style={{ left: `${(i * 71) % 100}%`, top: `${(i * 37) % 100}%`, animationDelay: `${i * 0.35}s` }} />)}</div>
-      <img className="splash-logo" src={logo} alt="شعار عبد الرحمن هشام" />
+      <Emblem className="splash-emblem" />
       <h1 className="splash-name" dir="ltr">ABD AL-RAHMAN HISHAM</h1>
       <p className="splash-ar">عبدالرحمن هشام</p>
       <h2 className="splash-title">متحف 1919 التفاعلي</h2>
@@ -156,7 +214,7 @@ export default function Museum() {
     <div className="shell">
       <header className="topbar">
         <button className="brand" onClick={() => go('menu')}>
-          <img src={logo} alt="" />
+          <Emblem className="brand-emblem" />
           <span><b dir="ltr">Abd Al-Rahman Hisham</b><small>متحف 1919 التفاعلي · THE 1919 MUSEUM</small></span>
         </button>
         <nav className="topnav">
@@ -183,6 +241,7 @@ export default function Museum() {
             <p className="eyebrow">{C.subtitle}</p>
             <h1>{C.title}</h1>
             <p className="question">{C.question}</p>
+            <div className="ornament" aria-hidden><i /><span>❦</span><i /></div>
             <div className="door-wrap" aria-label={`باب المتحف يفتح تدريجيًا: ${doorOpen} من 3 قاعات`}>
               <div className="door">
                 <div className="door-leaf right" style={{ transform: `rotateY(${-doorOpen * 26}deg)` }}><i /><i /><i /></div>
@@ -368,7 +427,7 @@ export default function Museum() {
 
       {screen === 'credits' && (
         <main className="page"><section className="frame credits">
-          <img className="credits-logo" src={logo} alt="شعار عبد الرحمن هشام" />
+          <Emblem className="credits-emblem" />
           <h1>عن المتحف</h1>
           <p>متحف 1919 التفاعلي هو الرفيق الرقمي لبحث «{C.title}» — {C.subtitle}.</p>
           <p>تصميم وتطوير <b dir="ltr">Abd Al-Rahman Hisham</b>، وبمرافقة هوتارو حارسة المتحف.</p>
@@ -378,7 +437,7 @@ export default function Museum() {
       )}
 
       <footer className="footer">
-        <img src={logo} alt="" />
+        <Emblem className="footer-emblem" />
         <span>متحف 1919 التفاعلي · تصميم وتطوير عبدالرحمن هشام</span>
       </footer>
 
