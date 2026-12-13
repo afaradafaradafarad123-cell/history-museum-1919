@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as C from '@/lib/content'
-import { hotaru, logo, photoCrowd, photoWomen } from '@/lib/assets'
+import { malika, logo, photoCrowd, photoWomen } from '@/lib/assets'
 import { voiceClips } from '@/lib/voice'
 
 type Screen = 'splash' | 'menu' | 'hall' | 'timeline' | 'exhibition' | 'verdict' | 'sources' | 'credits'
@@ -94,7 +94,7 @@ export default function Museum() {
   const startFromSplash = () => { unlockedRef.current = true; go('menu'); playClip('intro') }
   const replay = () => { unlockedRef.current = true; if (tour.active) { runTourStepRef.current(tour.step); return } setBubbleKey(k => k + 1); playClip(clipName) }
 
-  // ---- Presentation auto-tour: Hotaru tours hands-free and reads everything ----
+  // ---- Presentation auto-tour: Malika tours hands-free and reads everything ----
   type TourStep = { screen: Screen; hall?: number; clip: string; label: string; target?: string; sliderTo?: number; events?: number[] }
   const tourSteps: TourStep[] = [
     { screen: 'menu', clip: 'welcome', label: 'الترحيب وسؤال البحث', target: 'menu-hero' },
@@ -239,9 +239,9 @@ export default function Museum() {
   const doorOpen = Math.min(visited.filter(v => v.startsWith('hall')).length, 3)
   const guide = (
     <div className="guide">
-      <button className="guide-portrait" onDoubleClick={replay} onClick={() => { unlockedRef.current = true }} aria-label="هوتارو، حارسة المتحف. اضغط مرتين لسماعها" title="اضغط عليّ مرتين عشان تسمعني">
-        <img src={hotaru} alt="هوتارو، حارسة المتحف" />
-        <span className="nameplate">هوتارو · حارسة المتحف</span>
+      <button className="guide-portrait" onDoubleClick={replay} onClick={() => { unlockedRef.current = true }} aria-label="مليكة، حارسة المتحف. اضغط مرتين لسماعها" title="اضغط عليّ مرتين عشان تسمعني">
+        <img src={malika} alt="مليكة، حارسة المتحف" />
+        <span className="nameplate">مليكة · حارسة المتحف</span>
       </button>
       <div className="bubble" dir="rtl">
         <p>{typed}<span className="caret">▍</span></p>
@@ -295,7 +295,7 @@ export default function Museum() {
             <h1>{C.title}</h1>
             <p className="question">{C.question}</p>
             <div className="ornament" aria-hidden><i /><span>❦</span><i /></div>
-            <button className="tour-btn tour-btn-top" onClick={() => { setPw(''); setPwError(''); setPwOpen(true) }}>🎬 العرض التلقائي<small>هوتارو تتجول بك وتقرأ كل حاجة، من غير ما تضغط حاجة</small></button>
+            <button className="tour-btn tour-btn-top" onClick={() => { setPw(''); setPwError(''); setPwOpen(true) }}>🎬 العرض التلقائي<small>مليكة تتجول بك وتقرأ كل حاجة، من غير ما تضغط حاجة</small></button>
             <div className="door-wrap" aria-label={`باب المتحف يفتح تدريجيًا: ${doorOpen} من 3 قاعات`}>
               <div className="door">
                 <div className="door-leaf right" style={{ transform: `rotateY(${-doorOpen * 26}deg)` }}><i /><i /><i /></div>
@@ -483,8 +483,8 @@ export default function Museum() {
           <Emblem className="credits-emblem" />
           <h1>عن المتحف</h1>
           <p>متحف 1919 التفاعلي هو الرفيق الرقمي لبحث «{C.title}» — {C.subtitle}.</p>
-          <p>تصميم وتطوير <b dir="ltr">Abd Al-Rahman Hisham</b>، وبمرافقة هوتارو حارسة المتحف.</p>
-          <p className="note">كل محتوى تاريخي هنا من البحث نفسه ومصادره السبعة؛ وما اختلفت فيه المصادر مذكور اختلافه صراحة. الشعار وصورة هوتارو عملان فنيان حديثان، وليسا صورتين تاريخيتين.</p>
+          <p>تصميم وتطوير <b dir="ltr">Abd Al-Rahman Hisham</b>، وبمرافقة مليكة حارسة المتحف.</p>
+          <p className="note">كل محتوى تاريخي هنا من البحث نفسه ومصادره السبعة؛ وما اختلفت فيه المصادر مذكور اختلافه صراحة. الشعار وصورة مليكة عملان فنيان حديثان، وليسا صورتين تاريخيتين.</p>
           <div className="pager"><button onClick={() => go('menu')}>→ الرئيسية</button></div>
         </section></main>
       )}
