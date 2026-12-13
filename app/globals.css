@@ -285,3 +285,10 @@ button.primary{background:linear-gradient(180deg,var(--burgundy2),var(--burgundy
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---------- إبراز قسم الجولة التلقائية ---------- */
+.tour-highlight{outline:3px solid var(--gold2)!important;outline-offset:5px;
+  box-shadow:0 0 0 6px rgba(212,175,55,.22),0 18px 42px rgba(122,92,51,.35)!important;
+  transition:outline-color .4s,box-shadow .4s;scroll-margin-top:170px}
+li.tour-highlight{border-radius:6px}
+@media(prefers-reduced-motion:reduce){.tour-highlight{transition:none}}
